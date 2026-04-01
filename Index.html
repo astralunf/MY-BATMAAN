@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Indie Flower', cursive;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        .btn-transition {
+            transition: all 0.2s ease;
+            transform-origin: center;
+        }
+
+        .chaos-text {
+            position: absolute;
+            pointer-events: none;
+            animation: float 3s ease-in-out infinite;
+            white-space: nowrap;
+            font-weight: bold;
+            opacity: 0.8;
+            z-index: 10;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .hidden-element {
+            display: none;
+        }
+
+        .final-scene {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 20px;
+            position: absolute;
+            bottom: 10%;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .final-scene-show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Dance Animations */
+        .dance-left {
+            animation: dance-move-left 0.6s infinite alternate ease-in-out;
+        }
+
+        .dance-right {
+            animation: dance-move-right 0.6s infinite alternate ease-in-out;
+        }
+
+        @keyframes dance-move-left {
+            0% { transform: translateY(0) rotate(-5deg) scale(1); }
+            100% { transform: translateY(-30px) rotate(5deg) scale(1.1); }
+        }
+
+        @keyframes dance-move-right {
+            0% { transform: translateY(0) rotate(5deg) scale(1); }
+            100% { transform: translateY(-30px) rotate(-5deg) scale(1.1); }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, white 0%, transparent 70%);
+            animation: sparkle-anim 1s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle-anim {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-100 to-pink-200 h-screen w-screen flex flex-col items-center justify-center relative select-none">
+
+    <!-- Main Content -->
+    <div id="main-content" class="flex flex-col items-center z-10 transition-all duration-500">
+        
+        <!-- Cute Cat Character SVG (Based on Image 2) -->
+        <div id="cat-wrapper" class="mb-8 relative transition-opacity duration-500">
+            <svg width="300" height="250" viewBox="0 0 300 250">
+                <!-- Ears -->
+                <path d="M 80 80 Q 60 20 110 60 Z" fill="white" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M 220 80 Q 240 20 190 60 Z" fill="white" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+                
+                <!-- Head Shape -->
+                <ellipse cx="150" cy="130" rx="90" ry="70" fill="white" stroke="black" stroke-width="4"/>
+                
+                <!-- Hair tuft -->
+                <path d="M 140 60 Q 150 40 160 60" fill="none" stroke="#CCCCCC" stroke-width="8" stroke-linecap="round"/>
+                
+                <!-- Left Eye (Big Black) -->
+                <ellipse cx="110" cy="120" rx="35" ry="40" fill="black"/>
+                <circle cx="120" cy="110" r="8" fill="white"/>
+                <circle cx="105" cy="125" r="4" fill="white" opacity="0.6"/>
+                
+                <!-- Right Eye (Big Black) -->
+                <ellipse cx="190" cy="120" rx="35" ry="40" fill="black"/>
+                <circle cx="180" cy="110" r="8" fill="white"/>
+                <circle cx="195" cy="125" r="4" fill="white" opacity="0.6"/>
+                
+                <!-- Cheeks -->
+                <ellipse cx="85" cy="150" rx="15" ry="10" fill="#FFB6C1" opacity="0.8"/>
+                <ellipse cx="215" cy="150" rx="15" ry="10" fill="#FFB6C1" opacity="0.8"/>
+                
+                <!-- Mouth (Open/Wavy) -->
+                <path d="M 130 160 Q 150 190 170 160 Q 160 170 150 160 Q 140 170 130 160" fill="white" stroke="black" stroke-width="3" stroke-linecap="round"/>
+                
+                <!-- Whiskers -->
+                <line x1="70" y1="140" x2="40" y2="135" stroke="black" stroke-width="2"/>
+                <line x1="70" y1="150" x2="40" y2="150" stroke="black" stroke-width="2"/>
+                <line x1="230" y1="140" x2="260" y2="135" stroke="black" stroke-width="2"/>
+                <line x1="230" y1="150" x2="260" y2="150" stroke="black" stroke-width="2"/>
+            </svg>
+        </div>
+
+        <!-- Question Text -->
+        <h1 id="question-text" class="text-4xl md:text-5xl text-pink-600 font-bold mb-10 text-center px-4">
+            Do you love me?
+        </h1>
+
+        <!-- Buttons -->
+        <div class="flex gap-6 items-center h-20 relative z-20">
+            <button id="yes-btn" 
+                    class="btn-transition bg-green-400 hover:bg-green-500 text-white font-bold py-3 px-8 rounded-full shadow-lg text-xl">
+                Yes
+            </button>
+            
+            <button id="no-btn" 
+                    class="btn-transition bg-red-400 hover:bg-red-500 text-white font-bold py-3 px-8 rounded-full shadow-lg text-xl">
+                No
+            </button>
+        </div>
+    </div>
+
+    <!-- Final Scene Container -->
+    <div id="final-scene" class="final-scene">
+        <!-- Cute Cat Dancing -->
+        <svg width="200" height="200" viewBox="0 0 300 250" class="dance-left">
+             <!-- Ears -->
+             <path d="M 80 80 Q 60 20 110 60 Z" fill="white" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+             <path d="M 220 80 Q 240 20 190 60 Z" fill="white" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+             <!-- Head Shape -->
+             <ellipse cx="150" cy="130" rx="90" ry="70" fill="white" stroke="black" stroke-width="4"/>
+             <!-- Hair tuft -->
+             <path d="M 140 60 Q 150 40 160 60" fill="none" stroke="#CCCCCC" stroke-width="8" stroke-linecap="round"/>
+             <!-- Left Eye -->
+             <ellipse cx="110" cy="120" rx="35" ry="40" fill="black"/>
+             <circle cx="120" cy="110" r="8" fill="white"/>
+             <!-- Right Eye -->
+             <ellipse cx="190" cy="120" rx="35" ry="40" fill="black"/>
+             <circle cx="180" cy="110" r="8" fill="white"/>
+             <!-- Cheeks -->
+             <ellipse cx="85" cy="150" rx="15" ry="10" fill="#FFB6C1" opacity="0.8"/>
+             <ellipse cx="215" cy="150" rx="15" ry="10" fill="#FFB6C1" opacity="0.8"/>
+             <!-- Mouth -->
+             <path d="M 130 160 Q 150 190 170 160 Q 160 170 150 160 Q 140 170 130 160" fill="white" stroke="black" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Batman Cat Dancing -->
+        <svg width="200" height="200" viewBox="0 0 200 200" class="dance-right">
+            <!-- Ears (Bat shape) -->
+            <path d="M 50 60 L 40 20 L 70 50 Z" fill="#333" stroke="black" stroke-width="3"/>
+            <path d="M 150 60 L 160 20 L 130 50 Z" fill="#333" stroke="black" stroke-width="3"/>
+            
+            <!-- Mask/Head Top -->
+            <path d="M 40 60 Q 100 10 160 60 L 170 90 Q 100 110 30 90 Z" fill="#333" stroke="black" stroke-width="3"/>
+            
+            <!-- Eyes (Angry/Squinty) -->
+            <path d="M 60 75 L 90 80 L 60 85 Z" fill="white" stroke="black" stroke-width="1"/>
+            <path d="M 140 75 L 110 80 L 140 85 Z" fill="white" stroke="black" stroke-width="1"/>
+            
+            <!-- Body (White) -->
+            <rect x="60" y="90" width="80" height="70" rx="20" fill="white" stroke="black" stroke-width="3"/>
+            
+            <!-- Cape -->
+            <path d="M 60 100 Q 20 120 30 160 L 60 150" fill="#333" stroke="black" stroke-width="2"/>
+            <path d="M 140 100 Q 180 120 170 160 L 140 150" fill="#333" stroke="black" stroke-width="2"/>
+            
+            <!-- Bowtie -->
+            <path d="M 90 110 L 100 120 L 110 110 L 100 100 Z" fill="black"/>
+            
+            <!-- Mouth (Grumpy) -->
+            <path d="M 90 140 Q 100 135 110 140" fill="none" stroke="black" stroke-width="2" stroke-linecap="round"/>
+            
+            <!-- Feet -->
+            <ellipse cx="80" cy="160" rx="15" ry="10" fill="white" stroke="black" stroke-width="2"/>
+            <ellipse cx="120" cy="160" rx="15" ry="10" fill="white" stroke="black" stroke-width="2"/>
+        </svg>
+    </div>
+
+    <!-- Chaos Container -->
+    <div id="chaos-container" class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Random text will appear here -->
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const questionText = document.getElementById('question-text');
+        const catWrapper = document.getElementById('cat-wrapper');
+        const mainContent = document.getElementById('main-content');
+        const finalScene = document.getElementById('final-scene');
+        const chaosContainer = document.getElementById('chaos-container');
+
+        let yesScale = 1;
+        let noScale = 1;
+
+        // Handle "No" button shrinking (Gets smaller but stays visible)
+        const shrinkNo = () => {
+            noScale -= 0.1; 
+            // Cap minimum size so it doesn't fully vanish or break layout too much
+            if (noScale < 0.2) noScale = 0.2; 
+            
+            noBtn.style.transform = `scale(${noScale})`;
+            noBtn.style.opacity = noScale;
+        };
+
+        // Handle "Yes" button growing
+        const growYes = () => {
+            yesScale += 0.2;
+            yesBtn.style.transform = `scale(${yesScale})`;
+            // Bring to front if it gets huge
+            yesBtn.style.zIndex = Math.floor(yesScale * 10);
+        };
+
+        // Add event listeners for No button
+        noBtn.addEventListener('mouseover', shrinkNo);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            shrinkNo();
+        });
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            shrinkNo();
+        });
+
+        // Add event listeners for Yes button
+        yesBtn.addEventListener('mouseover', growYes);
+        yesBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            growYes();
+        });
+
+        // Create sparkles
+        function createSparkles() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.classList.add('sparkle');
+                    sparkle.style.left = `${40 + Math.random() * 20}%`;
+                    sparkle.style.top = `${30 + Math.random() * 40}%`;
+                    sparkle.style.animationDelay = `${Math.random() * 0.5}s`;
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1000);
+                }, i * 200);
+            }
+        }
+
+        // Handle Yes Click
+        yesBtn.addEventListener('click', () => {
+            // Hide main content smoothly
+            mainContent.style.opacity = '0';
+            mainContent.style.transform = 'scale(0.5)';
+            
+            setTimeout(() => {
+                mainContent.style.display = 'none';
+                
+                // Show Final Scene
+                finalScene.classList.remove('hidden-element');
+                // Trigger reflow
+                void finalScene.offsetWidth; 
+                finalScene.classList.add('final-scene-show');
+                
+                questionText.style.display = 'block';
+                questionText.style.opacity = '1';
+                questionText.innerText = "I love you too!";
+                questionText.classList.add('text-red-500', 'animate-bounce');
+                questionText.style.position = 'absolute';
+                questionText.style.top = '15%';
+                questionText.style.zIndex = '50';
+                questionText.style.fontSize = '3.5rem';
+                questionText.style.width = '100%';
+                questionText.style.textAlign = 'center';
+                
+                // Start effects
+                createSparkles();
+                startChaos();
+                
+                // Continue sparkles
+                setInterval(createSparkles, 1000);
+            }, 500);
+        });
+
+        const gibberish = ["MY CUBA", "MY NERD BOY", "EMMMMMMM", "MPHHH", "WAAA3", "H3H3H3H", "hduifhweufh", "asdkjhf", "uwu", "owo", "shy", "love", "meow", "purr", "kjsdhf", "xoxo", "blush", "jjjjj", "hhhhh", "wwwww", "Batman", "hero", "strong"];
+        const colors = ["#FF69B4", "#FF1493", "#C71585", "#DB7093", "#FF69B4", "#FFB6C1", "#9370DB", "#87CEEB"];
+
+        function startChaos() {
+            const interval = setInterval(() => {
+                const span = document.createElement('span');
+                span.classList.add('chaos-text');
+                span.innerText = gibberish[Math.floor(Math.random() * gibberish.length)];
+                
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const size = Math.random() * 2 + 1;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const rotation = (Math.random() - 0.5) * 45;
+
+                span.style.left = `${x}px`;
+                span.style.top = `${y}px`;
+                span.style.fontSize = `${size}rem`;
+                span.style.color = color;
+                span.style.transform = `rotate(${rotation}deg)`;
+                span.style.animationDuration = `${Math.random() * 2 + 2}s`;
+
+                chaosContainer.appendChild(span);
+
+                if (chaosContainer.children.length > 50) {
+                    chaosContainer.removeChild(chaosContainer.firstChild);
+                }
+
+            }, 300);
+
+            setTimeout(() => {
+                clearInterval(interval);
+            }, 10000);
+        }
+    </script>
+</body>
+</html>
+
